@@ -113,7 +113,7 @@ A 400 for a bad body also has `details`, a list of what is wrong.
 
 There is no real payment provider and no real mail server. Two local fakes stand in for them. They keep their own records in a second SQLite file next to the main one (`data/boxoffice.providers.db`).
 
-Start the server with `BOXOFFICE_TEST_SUPPORT=1` to reach them over HTTP. With this setting the background worker does not run on its own. It runs once each time you call `POST /_worker/tick`. Without the setting, the worker runs every two seconds and the `/_` routes answer 404.
+Start the server with `BOXOFFICE_TEST_SUPPORT=1` to reach them over HTTP. On macOS and Linux: `BOXOFFICE_TEST_SUPPORT=1 npm start`. In PowerShell: `$env:BOXOFFICE_TEST_SUPPORT="1"; npm start`. In Command Prompt: `set "BOXOFFICE_TEST_SUPPORT=1" && npm start`. A check does not need any of this: the helper in `test-support/target.mjs` starts a server with it switched on. With this setting the background worker does not run on its own. It runs once each time you call `POST /_worker/tick`. Without the setting, the worker runs every two seconds and the `/_` routes answer 404.
 
 | Route | What it does |
 |---|---|

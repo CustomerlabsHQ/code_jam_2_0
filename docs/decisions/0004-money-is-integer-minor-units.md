@@ -1,7 +1,7 @@
 # 0004. Money is integer minor units
 
 Status: accepted
-Date: 2026-08-11
+Date: 2026-10-07
 
 ## Context
 

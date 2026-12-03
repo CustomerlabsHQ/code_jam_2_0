@@ -52,6 +52,7 @@ Boxoffice is one Node.js process and one SQLite file. This page is the short tou
 | `test/` | Tests. Most of them start the application and talk to it over HTTP |
 | `test-support/` | The helper that checks use to reach a running application |
 | `scripts/` | `seed`, `doctor`, `reset`, `verify` |
+| `assess/` | The workshop commands: `practice`, `unlock`, `assess`. Not part of the application |
 | `docs/decisions/` | Decision records: what was chosen, what was rejected, and why |
 
 ## How a checkout runs

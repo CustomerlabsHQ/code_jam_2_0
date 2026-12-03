@@ -1,6 +1,4 @@
-// The shapes the organiser dashboard works with. The dashboard keeps its own
-// so that it can move to a separate front-end package without dragging the
-// server code along.
+// The shapes the organiser dashboard works with.
 
 export type DashboardBookingStatus = 'held' | 'confirmed';
 
