@@ -160,3 +160,17 @@ await target.stop();
 ## More
 
 `docs/architecture.md` is a one-page tour of the code.
+
+## Workshop commands
+
+Three commands are for the workshop. Each one is locked until its word is announced in the room.
+
+| Command | What it does |
+|---|---|
+| `npm run practice -- <word>` | Runs the practice check against your application. For each case it prints what was expected and what was seen. After the first time, `npm run practice` is enough |
+| `npm run unlock -- <word>` | Unlocks the final round and writes its ticket into `tickets/` |
+| `npm run assess` | Runs the final assessment and prints your scorecard and a result code |
+
+All three start your application themselves and talk to it over HTTP, the same way a check does.
+
+Do not change anything in `assess/`. The final assessment checks those files, and if one was changed the score is zero.
