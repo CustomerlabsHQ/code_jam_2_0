@@ -154,6 +154,8 @@ await target.stop();
 
 - `getTarget()` returns `{ baseUrl, stop }`. If the environment variable `BOXOFFICE_URL` is set, it uses that server and `stop` does nothing. Otherwise it starts this repository's server on a free port, with an empty in-memory database and the `/_` routes switched on.
 - `api(baseUrl, method, path, { body, headers })` sends one request and returns `{ status, body }`.
+- When `BOXOFFICE_URL` is set, the server may already hold data from an earlier run. A check should create its own organiser, event and bookings, and use a new `Idempotency-Key` each time.
+- If a check reports that the application stopped before it was ready, run `npm start` to see the real error.
 
 `npm run verify` runs `scripts/verify.mjs`. It ships as an empty stub: it prints `verify is not written yet` and exits with code 1. Writing it is up to you.
 
@@ -172,5 +174,7 @@ Three commands are for the workshop. Each one is locked until its word is announ
 | `npm run assess` | Runs the final assessment and prints your scorecard and a result code |
 
 All three start your application themselves and talk to it over HTTP, the same way a check does.
+
+The final assessment also runs your `npm run verify` against other copies of the application, by setting `BOXOFFICE_URL`. Those copies have the work of the first ticket and nothing more, so keep `verify` to the first ticket and put checks for anything later in `npm test`.
 
 Do not change anything in `assess/`. The final assessment checks those files, and if one was changed the score is zero.
