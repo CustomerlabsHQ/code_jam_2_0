@@ -167,6 +167,8 @@ When you write it, exit with code 0 when every promise holds. When one is broken
 
 `.claude/README.md` lists the parts of an agent harness that ship with this repository, and the pieces that are left for you to write.
 
+`handout/` holds the Code Jam 2.0 cheat sheet and the reading list. Its README shows both on GitHub.
+
 ## Workshop commands
 
 Three commands are for the workshop. Each one is locked until its word is announced in the room.

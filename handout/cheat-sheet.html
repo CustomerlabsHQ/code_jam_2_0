@@ -1,0 +1,361 @@
+<title>Harness Cheat Sheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a table reference card. Ladder and stuck-box on top, the eleven rules in two columns, the ticket format at the bottom. Two columns on paper and desktop, one on a phone. */
+:root {
+  --bg: #F5F7FA; --surface: #FFFFFF; --surface-2: #EBEFF4; --ink: #15202B; --muted: #566473; --line: #D3DAE3;
+  --accent: #1D5FBF; --accent-soft: #E1EBFA;
+  --red: #BF3A3A; --red-soft: #FBE8E8; --green: #1B8456; --green-soft: #E0F3EA; --amber: #A66A12; --amber-soft: #FAEFD9;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F141A; --surface: #171F29; --surface-2: #1F2935; --ink: #E7ECF2; --muted: #9BA8B6; --line: #2C3846;
+  --accent: #74A9FF; --accent-soft: #1A2B47;
+  --red: #F08080; --red-soft: #3A1E21; --green: #5FCB97; --green-soft: #153326; --amber: #E3B35E; --amber-soft: #392D13;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F141A; --surface: #171F29; --surface-2: #1F2935; --ink: #E7ECF2; --muted: #9BA8B6; --line: #2C3846;
+  --accent: #74A9FF; --accent-soft: #1A2B47;
+  --red: #F08080; --red-soft: #3A1E21; --green: #5FCB97; --green-soft: #153326; --amber: #E3B35E; --amber-soft: #392D13;
+  color-scheme: dark }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 32px; }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 700; line-height: 1.08; }
+h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.head { display: flex; flex-direction: column; gap: 8px; }
+.lede { font-size: 1.05rem; max-width: 62ch; }
+.when { font-family: var(--mono); font-size: 0.76rem; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; }
+.mut { color: var(--muted); }
+section, .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; align-items: start; }
+@media (max-width: 720px) { .two { grid-template-columns: minmax(0, 1fr); } }
+code { font-family: var(--mono); font-size: 0.88em; }
+
+/* ladder figure */
+.fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.fig-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.fig-bar span { font-size: 0.85rem; color: var(--muted); min-width: 0; }
+.zoom { font: 500 0.8rem var(--body); color: var(--accent); background: var(--accent-soft); border: 1px solid transparent; border-radius: 6px; padding: 5px 11px; cursor: pointer; white-space: nowrap; }
+.zoom:hover { border-color: var(--accent); }
+.zoom:focus-visible, .lb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dg-scroll { padding: 12px; }
+.dg { display: block; cursor: zoom-in; }
+svg.dg { width: 100%; height: auto; }
+
+/* svg vocabulary */
+svg text { font-family: var(--body); fill: var(--ink); font-size: 13px; }
+svg .t-name { font-family: var(--display); font-weight: 600; font-size: 17px; }
+svg .t-num { font-family: var(--mono); font-weight: 500; font-size: 13px; }
+svg .t-m { fill: var(--muted); }
+svg .t-mono { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
+svg .bx { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+svg .bx-mut { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.2; }
+svg .bx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+svg .bx-grn { fill: var(--green-soft); stroke: var(--green); stroke-width: 1.2; }
+svg .dot { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+svg .ln { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+svg .ah { fill: var(--muted); }
+
+/* the one question */
+.ask { display: flex; flex-direction: column; gap: 4px; }
+.ask .q { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.2; text-wrap: balance; }
+.ask .why { font-size: 0.92rem; color: var(--muted); }
+
+/* stuck box */
+.stuck { background: var(--amber-soft); border: 1px solid var(--amber); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.stuck h2 { font-size: 1.05rem; }
+.stuck ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; font-size: 0.95rem; }
+.stuck li::marker { font-family: var(--mono); font-size: 0.85em; color: var(--amber); }
+
+/* rules */
+.rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.rules li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 0 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.rules .n { font: 500 0.8rem var(--mono); color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.rules .layer { display: block; font: 500 0.72rem var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.rules .rule { display: block; font-weight: 500; }
+
+/* ticket format */
+.tk { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.tk-row { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr) minmax(0, 1.25fr); gap: 4px 18px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.tk-row .f { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.tk-row .what { font-size: 0.93rem; }
+.tk-row .eg { font-size: 0.93rem; background: var(--accent-soft); border-radius: 6px; padding: 6px 10px; }
+@media (max-width: 720px) { .tk-row { grid-template-columns: 4.6rem minmax(0, 1fr); } .tk-row .eg { grid-column: 2; } }
+.foot { font-size: 0.8rem; color: var(--muted); }
+
+/* lightbox */
+#lb { position: fixed; inset: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 92%, transparent); touch-action: none; overflow: hidden; cursor: grab; }
+#lb.drag { cursor: grabbing; }
+#lb-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform-origin: center center; pointer-events: none; }
+#lb-stage > * { pointer-events: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; box-sizing: border-box; cursor: inherit; }
+#lb-stage > svg { width: min(1100px, 94vw, 150vh); min-width: 0; height: auto; }
+#lb-stage > div { width: min(860px, 94vw); }
+.lb-ctl { position: absolute; z-index: 2; display: flex; gap: 6px; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); }
+.lb-btn { font: 500 0.95rem var(--mono); min-width: 38px; height: 38px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.lb-hint { position: absolute; z-index: 2; left: 0; right: 0; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 0.8rem; color: var(--muted); pointer-events: none; }
+
+/* print: one A4 page, always in light colours */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+    --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #EBEFF4; --ink: #15202B; --muted: #566473; --line: #D3DAE3;
+    --accent: #1D5FBF; --accent-soft: #E1EBFA;
+    --red: #BF3A3A; --red-soft: #FBE8E8; --green: #1B8456; --green-soft: #E0F3EA; --amber: #A66A12; --amber-soft: #FAEFD9;
+    color-scheme: light; }
+  body { font-size: 9pt; line-height: 1.34; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: none; padding: 0; gap: 9pt; }
+  h1 { font-size: 20pt; }
+  h2 { font-size: 11.5pt; }
+  .lede { font-size: 9.6pt; max-width: none; }
+  .head { gap: 3pt; }
+  section, .col { gap: 5pt; }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10pt 18pt; }
+  .fig-bar { display: none; }
+  .dg-scroll { padding: 6pt; }
+  .dg { cursor: default; }
+  .ask .q { font-size: 12.5pt; }
+  .ask .why { font-size: 8.6pt; }
+  .stuck { padding: 7pt 10pt; gap: 4pt; }
+  .stuck h2 { font-size: 11pt; }
+  .stuck ol { font-size: 9pt; gap: 1pt; }
+  .rules li { padding: 2.5pt 0; }
+  .rules .layer { font-size: 6.8pt; }
+  .tk-row { grid-template-columns: 3.6rem minmax(0, 0.8fr) minmax(0, 1.5fr); padding: 3pt 0; gap: 2pt 12pt; }
+  .tk-row .f { font-size: 10.5pt; }
+  .tk-row .eg { grid-column: auto; padding: 3pt 7pt; }
+  .tk-row .what, .tk-row .eg { font-size: 8.6pt; }
+  .foot { font-size: 7.5pt; }
+  .stuck, .fig, .rules li, .tk-row { break-inside: avoid; }
+  #lb { display: none !important; }
+}
+</style>
+
+<div class="wrap">
+
+<header class="head">
+  <span class="when">Code Jam 2.0 &middot; keep this on the table</span>
+  <h1>Harness cheat sheet</h1>
+  <p class="lede">The harness is everything except the model. Fix each mistake on the highest rung that can hold it.</p>
+</header>
+
+<section class="two">
+  <figure class="fig">
+    <div class="fig-bar"><span>The ladder: four places a fix can live</span><button class="zoom" type="button">Zoom</button></div>
+    <div class="dg-scroll">
+      <svg class="dg" viewBox="0 0 460 240" role="img" aria-label="The ladder, strongest rung first: 1 code makes the mistake impossible, 2 a check catches it, 3 prose asks nicely, 4 a human reviews">
+        <line class="ln" x1="24" y1="228" x2="24" y2="26"/>
+        <polygon class="ah" points="24,12 17,28 31,28"/>
+        <text class="t-mono" x="13" y="128" text-anchor="middle" transform="rotate(-90 13 128)">stronger</text>
+
+        <rect class="bx-grn" x="44" y="12" width="404" height="48" rx="6"/>
+        <circle class="dot" cx="68" cy="36" r="13"/>
+        <text class="t-num" x="68" y="40.5" text-anchor="middle">1</text>
+        <text class="t-name" x="92" y="32">Code</text>
+        <text class="t-m" x="92" y="50">Makes the mistake impossible</text>
+        <text class="t-mono" x="436" y="32" text-anchor="end">types, constraints, permissions</text>
+
+        <rect class="bx-acc" x="44" y="68" width="404" height="48" rx="6"/>
+        <circle class="dot" cx="68" cy="92" r="13"/>
+        <text class="t-num" x="68" y="96.5" text-anchor="middle">2</text>
+        <text class="t-name" x="92" y="88">Check</text>
+        <text class="t-m" x="92" y="106">Catches the mistake and fails</text>
+        <text class="t-mono" x="436" y="88" text-anchor="end">verify command, commit gate</text>
+
+        <rect class="bx" x="44" y="124" width="404" height="48" rx="6"/>
+        <circle class="dot" cx="68" cy="148" r="13"/>
+        <text class="t-num" x="68" y="152.5" text-anchor="middle">3</text>
+        <text class="t-name" x="92" y="144">Prose</text>
+        <text class="t-m" x="92" y="162">Asks nicely</text>
+        <text class="t-mono" x="436" y="144" text-anchor="end">AGENTS.md, ticket spec</text>
+
+        <rect class="bx-mut" x="44" y="180" width="404" height="48" rx="6"/>
+        <circle class="dot" cx="68" cy="204" r="13"/>
+        <text class="t-num" x="68" y="208.5" text-anchor="middle">4</text>
+        <text class="t-name" x="92" y="200">Human review</text>
+        <text class="t-m" x="92" y="218">A person reviews the change</text>
+        <text class="t-mono" x="436" y="200" text-anchor="end">review the risk</text>
+      </svg>
+    </div>
+  </figure>
+
+  <div class="col">
+    <div class="ask">
+      <span class="when">The one question</span>
+      <p class="q">What is the highest rung that can hold this?</p>
+      <p class="why">Available is not used is not followed. That is why prose comes third.</p>
+    </div>
+    <div class="stuck">
+      <h2>When the agent is stuck</h2>
+      <ol>
+        <li>Two fixes failed? Stop. No third patch.</li>
+        <li>Reproduce the failure with one command.</li>
+        <li>Change one thing. Run it again.</li>
+        <li>Ask for an options brief: what it tried, the options, its recommendation.</li>
+        <li>You pick. Never loosen a check to get green.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="two">
+  <div class="col">
+    <div>
+      <span class="when">Session 1 &middot; five rules</span>
+      <h2>Trust the output</h2>
+    </div>
+    <ol class="rules">
+      <li><span class="n">1</span><span><span class="layer">Contract</span><span class="rule">A schema checks shape, not truth. Necessary, not sufficient.</span></span></li>
+      <li><span class="n">2</span><span><span class="layer">Checks the agent did not write</span><span class="rule">Evidence is captured, not written by the one being judged.</span></span></li>
+      <li><span class="n">3</span><span><span class="layer">Verify gate</span><span class="rule">Prompt limits are advice; harness limits are law. A skipped check looks like a passed check. Never loosen a check to get green.</span></span></li>
+      <li><span class="n">4</span><span><span class="layer">Fresh reviewer</span><span class="rule">Review the risk, not every line.</span></span></li>
+      <li><span class="n">5</span><span><span class="layer">Loop rule</span><span class="rule">An agent that is stuck should ask, not patch.</span></span></li>
+    </ol>
+  </div>
+  <div class="col">
+    <div>
+      <span class="when">Session 2 &middot; six rules</span>
+      <h2>Stop babysitting</h2>
+    </div>
+    <ol class="rules">
+      <li><span class="n">1</span><span><span class="layer">AGENTS.md</span><span class="rule">If the agent can find it by running something, it does not belong here.</span></span></li>
+      <li><span class="n">2</span><span><span class="layer">Decisions on disk</span><span class="rule">One dated rule, with its receipt.</span></span></li>
+      <li><span class="n">3</span><span><span class="layer">Plan and state in files</span><span class="rule">Progress lives outside the conversation.</span></span></li>
+      <li><span class="n">4</span><span><span class="layer">Skills</span><span class="rule">Skills live in the repository, not in one person's setup. Treat borrowed skills as code.</span></span></li>
+      <li><span class="n">5</span><span><span class="layer">Limits</span><span class="rule">Budgets, and a guard that blocks what must wait for a human.</span></span></li>
+      <li><span class="n">6</span><span><span class="layer">Hands-off run</span><span class="rule">Unwatched work needs a higher bar: pass every run, and name the error you will not accept.</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div>
+    <span class="when">Write the ticket as an agreement</span>
+    <h2>Do / Expect / Never / Proof</h2>
+  </div>
+  <p class="mut">Example in the shaded boxes: let a reader reset their library PIN.</p>
+  <div class="tk">
+    <div class="tk-row">
+      <span class="f">Do</span>
+      <span class="what">The change, in one or two plain sentences.</span>
+      <span class="eg">Let a reader reset their library card PIN from the sign-in page.</span>
+    </div>
+    <div class="tk-row">
+      <span class="f">Expect</span>
+      <span class="what">What is true afterwards, written as things a check can observe.</span>
+      <span class="eg">A reset link goes to the email on the card. The link works once and expires after 15 minutes. The old PIN stops working when the new one is set.</span>
+    </div>
+    <div class="tk-row">
+      <span class="f">Never</span>
+      <span class="what">What must not happen, even when everything else looks done.</span>
+      <span class="eg">Never reveal whether an email belongs to a reader. Never change a PIN without a valid link. Never touch loans or fines.</span>
+    </div>
+    <div class="tk-row">
+      <span class="f">Proof</span>
+      <span class="what">The command to run and the output that counts. Fresh data. Not written by the one being judged.</span>
+      <span class="eg"><code>npm run verify</code> prints: link used once, accepted. Used again, refused. Used after 16 minutes, refused. Unknown email, same reply as a known one.</span>
+    </div>
+  </div>
+  <p class="foot">A typo does not need every layer. A risky change does. Match the evidence to the risk.</p>
+</section>
+
+</div>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Diagram, full size">
+  <div class="lb-ctl">
+    <button class="lb-btn" type="button" data-z="out" aria-label="Zoom out">&minus;</button>
+    <button class="lb-btn" type="button" data-z="in" aria-label="Zoom in">+</button>
+    <button class="lb-btn" type="button" data-z="reset" aria-label="Reset zoom">1:1</button>
+    <button class="lb-btn" type="button" data-z="close" aria-label="Close">Close</button>
+  </div>
+  <div id="lb-stage"></div>
+  <div class="lb-hint">Scroll or pinch to zoom &middot; drag to pan &middot; Esc to close</div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lb'), stage = document.getElementById('lb-stage');
+  var s = 1, tx = 0, ty = 0, moved = false, last = null;
+  var pts = new Map(), pinch = null;
+
+  function apply() { stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; }
+  function zoomAt(f, cx, cy) {
+    var r = lb.getBoundingClientRect();
+    var px = cx - r.left - r.width / 2, py = cy - r.top - r.height / 2;
+    var ns = Math.min(8, Math.max(0.4, s * f)), k = ns / s;
+    tx = px - (px - tx) * k; ty = py - (py - ty) * k; s = ns; apply();
+  }
+  function center() { var r = lb.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+  function open(src, from) {
+    stage.textContent = '';
+    var c = src.cloneNode(true); c.removeAttribute('id'); c.style.cursor = '';
+    stage.appendChild(c);
+    s = 1; tx = 0; ty = 0; apply();
+    last = from || null; lb.hidden = false;
+    lb.querySelector('[data-z="close"]').focus();
+  }
+  function close() { lb.hidden = true; stage.textContent = ''; pts.clear(); pinch = null; if (last) last.focus(); }
+
+  document.querySelectorAll('.fig').forEach(function (fig) {
+    var dg = fig.querySelector('.dg'), btn = fig.querySelector('.zoom');
+    btn.addEventListener('click', function () { open(dg, btn); });
+    dg.addEventListener('click', function () { open(dg, btn); });
+  });
+
+  lb.querySelector('.lb-ctl').addEventListener('click', function (e) {
+    var z = e.target.getAttribute && e.target.getAttribute('data-z'); if (!z) return;
+    var c = center();
+    if (z === 'in') zoomAt(1.3, c[0], c[1]);
+    else if (z === 'out') zoomAt(1 / 1.3, c[0], c[1]);
+    else if (z === 'reset') { s = 1; tx = 0; ty = 0; apply(); }
+    else close();
+  });
+  lb.addEventListener('wheel', function (e) { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX, e.clientY); }, { passive: false });
+
+  lb.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.lb-ctl')) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY, t: e.target });
+    if (pts.size === 1) moved = false;
+    if (pts.size === 2) { var a = Array.from(pts.values()); pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) }; moved = true; }
+    try { lb.setPointerCapture(e.pointerId); } catch (err) {}
+    lb.classList.add('drag');
+  });
+  lb.addEventListener('pointermove', function (e) {
+    var p = pts.get(e.pointerId); if (!p) return;
+    var dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (pts.size === 1) {
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      if (moved) { tx += dx; ty += dy; apply(); p.x = e.clientX; p.y = e.clientY; }
+    } else if (pts.size === 2 && pinch) {
+      p.x = e.clientX; p.y = e.clientY;
+      var a = Array.from(pts.values());
+      var d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      if (pinch.d > 0) zoomAt(d / pinch.d, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2);
+      pinch.d = d;
+    }
+  });
+  function up(e) {
+    var p = pts.get(e.pointerId); if (!p) return;
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (pts.size === 0) {
+      lb.classList.remove('drag');
+      if (!moved && e.type === 'pointerup' && !stage.contains(p.t)) close();
+    }
+  }
+  lb.addEventListener('pointerup', up);
+  lb.addEventListener('pointercancel', up);
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === '+' || e.key === '=') { var c = center(); zoomAt(1.3, c[0], c[1]); }
+    else if (e.key === '-') { var c2 = center(); zoomAt(1 / 1.3, c2[0], c2[1]); }
+  });
+})();
+</script>
