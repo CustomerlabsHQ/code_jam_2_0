@@ -163,6 +163,8 @@ await target.stop();
 
 `docs/architecture.md` is a one-page tour of the code.
 
+`.claude/README.md` shows where each part of an agent harness lives. The folder ships empty.
+
 ## Workshop commands
 
 Three commands are for the workshop. Each one is locked until its word is announced in the room.
