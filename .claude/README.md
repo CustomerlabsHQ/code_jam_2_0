@@ -1,24 +1,37 @@
-# Your harness goes here
+# The harness in this folder
 
-This folder is empty on purpose. Nothing in it is switched on.
-It shows where each part of a harness lives. What goes into each part is yours to decide.
+This folder holds the general parts of a harness, taken from the morning's examples.
+They work as they are. What is specific to your ticket is left for you.
 
-## The parts
+## What is here
 
-| Part | Where it lives | Reach for it when | Ask yourself |
-|---|---|---|---|
-| Instructions file | `AGENTS.md` at the top of the repository. Add a `CLAUDE.md` with the one line `@AGENTS.md` so Claude Code reads it | It must be true in every session | What can the agent not find out by running a command? |
-| Permissions | `settings.json`, under `permissions.deny` | It must never happen | Which files should the agent being judged never edit? |
-| Hook | `settings.json`, under `hooks`. Put the scripts in `hooks/` | It must happen every time | What has to pass before the agent may say done? |
-| Skill | `skills/<name>/SKILL.md` | A procedure that is needed sometimes | Which correction have you made twice? |
-| Sub-agent | `agents/<name>.md` | A second opinion with fresh context | What should a reviewer be given, and what should it not be told? |
+| File | Part | What it does |
+|---|---|---|
+| `settings.json` | Permissions and hook wiring | Refuses edits to `assess/`. Runs the two hooks below |
+| `hooks/stop-verify.mjs` | Hook, when the agent tries to stop | Runs `npm run verify`. If it says `NOT DONE`, the agent is sent back to work, three times at most |
+| `hooks/protect-harness.mjs` | Hook, before every file edit | Refuses an edit to a path listed under `protected` in `verify.config.json` |
+| `agents/fresh-reviewer.md` | Sub-agent | Reviews a change against a ticket spec with fresh context. Give it the spec path, a base ref and the round |
+| `skills/add-notification-type/SKILL.md` | Skill | One written-down procedure: how this project adds an email |
 
-## Not in this folder
+`verify.config.json` at the top of the repository holds the settings the two hooks read.
 
-The pieces a check can hold to account live in the repository itself:
+## What is left for you
 
-- `scripts/verify.mjs` is run by `npm run verify`. It ships as an empty stub. See "Checks" in the main README.
-- A ticket spec sits next to its ticket in `tickets/`.
+Until you write these, the parts above have nothing to hold the agent to.
+
+| Piece | Where it goes | Ask yourself |
+|---|---|---|
+| The check | `scripts/verify.mjs`, run by `npm run verify`. It ships as an empty stub | What would a client see if the promise were broken? |
+| The ticket spec | Next to the ticket in `tickets/` | What must it do, what do you expect to see, what must never happen, and what is the proof? |
+| The instructions file | `AGENTS.md` at the top of the repository. Add a `CLAUDE.md` with the one line `@AGENTS.md` so Claude Code reads it | What can the agent not find out by running a command? |
+| Your own skill | `skills/<name>/SKILL.md` | Which correction have you made twice? |
+| The protected list | `protected` in `verify.config.json` | Once your check is right, which files should the agent no longer be able to edit? |
+
+## How the stop hook reads your check
+
+- Exit code 0 means done. The agent may stop.
+- A line that says exactly `NOT DONE`, with a non-zero exit code, sends the agent back to work.
+- While `scripts/verify.mjs` is still the stub, the hook only tells you that nothing was checked.
 
 ## Using another tool
 

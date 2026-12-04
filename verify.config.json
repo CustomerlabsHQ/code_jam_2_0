@@ -1,0 +1,9 @@
+{
+  "protected": [
+    "assess/"
+  ],
+  "stopHook": {
+    "maxBlocks": 3,
+    "verifyTimeoutSeconds": 120
+  }
+}

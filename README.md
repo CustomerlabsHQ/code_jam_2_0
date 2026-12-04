@@ -159,11 +159,13 @@ await target.stop();
 
 `npm run verify` runs `scripts/verify.mjs`. It ships as an empty stub: it prints `verify is not written yet` and exits with code 1. Writing it is up to you.
 
+When you write it, exit with code 0 when every promise holds. When one is broken, print a line that says exactly `NOT DONE` and exit with a non-zero code. The stop hook in `.claude/hooks/` reads that line.
+
 ## More
 
 `docs/architecture.md` is a one-page tour of the code.
 
-`.claude/README.md` shows where each part of an agent harness lives. The folder ships empty.
+`.claude/README.md` lists the parts of an agent harness that ship with this repository, and the pieces that are left for you to write.
 
 ## Workshop commands
 
